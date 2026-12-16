@@ -1,0 +1,11 @@
+{
+  "dataset": "PEMS-BAY",
+  "data_dir": "./data/pyg_data",
+  "out_root": "./outputs",
+  "epochs": 60,
+  "batch_size": 32,
+  "lr": 0.002,
+  "hidden_dim": 64,
+  "seed": 42,
+  "num_workers": 0
+}

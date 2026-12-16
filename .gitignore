@@ -1,0 +1,37 @@
+# Machine-local files
+.env
+.env.*
+*.pem
+*.key
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.coverage
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Raw data and generated research outputs
+/data/
+/datasets/
+/dataset/
+/runs/
+/outputs/
+/results/
+/weights/
+*.ckpt
+*.pt
+*.pth
+*.pkl
+*.npy
+*.npz
+*.h5
+*.log

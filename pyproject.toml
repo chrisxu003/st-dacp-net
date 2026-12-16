@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "st-dacp-net"
+version = "0.1.0"
+description = "Forecast traffic with directional graph diffusion, adaptive gating and a temporal decoder."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24,<2",
+  "torch>=2.2,<3",
+  "pandas>=2,<3",
+  "h5py>=3.8,<4",
+  "tqdm>=4.65,<5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
+
+[project.scripts]
+st-dacp-net = "st_dacp_net.cli:main"
+
+st-dacp-train = "st_dacp_net.train:main"
+st-dacp-evaluate = "st_dacp_net.evaluate:main"
+st-dacp-prepare = "st_dacp_net.data.prepare_dataset:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F401"]
