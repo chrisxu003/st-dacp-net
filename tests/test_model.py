@@ -1,7 +1,9 @@
 import math
-import torch
-import pytest
 
+import pytest
+import torch
+
+from st_dacp_net.evaluate import load_checkpoint
 from st_dacp_net.model import EnhancedTCNBlock, _roll_future_time_feats, create_spatio_temporal_gnn
 from st_dacp_net.train import (
     ModelEMA,
@@ -11,7 +13,6 @@ from st_dacp_net.train import (
     train_epoch,
     validate,
 )
-from st_dacp_net.evaluate import load_checkpoint
 
 
 @pytest.fixture(autouse=True)

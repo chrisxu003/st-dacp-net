@@ -1,11 +1,12 @@
 import json
 import sys
+
 import numpy as np
 import pytest
 import torch
 
-from st_dacp_net.train import main as train_main
 from st_dacp_net.evaluate import evaluate_checkpoint
+from st_dacp_net.train import main as train_main
 
 
 def test_config_train_evaluate_and_overwrite_guard(tmp_path, monkeypatch):

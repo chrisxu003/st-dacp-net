@@ -138,7 +138,6 @@ class TADAGSDir(nn.Module):
         time_feats: torch.Tensor,  # [B,N,T,4]
         deg: torch.Tensor,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-
         B, N, T, Dh = x_proj.shape
 
         # 有向扩散
@@ -492,7 +491,6 @@ def improved_temporal_loss(
 
 
 def create_spatio_temporal_gnn(metadata: Dict, hidden_dim: int = 64) -> SpatioTemporalGNN:
-
     model = SpatioTemporalGNN(metadata=metadata, hidden_dim=hidden_dim)
 
     return model

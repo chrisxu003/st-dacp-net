@@ -1,48 +1,47 @@
 # ST-DACP-Net · Directional traffic forecasting
 
-从道路传感器的历史观测预测未来多步车速或流量。模型分别聚合上游和下游信号，再按路段和时刻调节两路信号与本站观测的权重。
+[![CPU checks](https://github.com/chrisxu003/st-dacp-net/actions/workflows/test.yml/badge.svg)](https://github.com/chrisxu003/st-dacp-net/actions/workflows/test.yml)
+
+每个随机种子从相同初始化训练两次，检验引入上下游信息后，逐步预测误差和峰值时间偏差是否改善。
 
 Forecast traffic with directional graph diffusion, adaptive gating and a temporal decoder.
 
-[![CPU checks](https://github.com/chrisxu003/st-dacp-net/actions/workflows/test.yml/badge.svg)](https://github.com/chrisxu003/st-dacp-net/actions/workflows/test.yml)
+[核心模型](src/st_dacp_net/model.py) · [实验实现](src/st_dacp_net/study.py) · [复验指南](REPRODUCE.md) · [基础示例](QUICKSTART.md) · [关键测试](tests/test_comparison.py)
 
-## 快速运行
+## 路网方向扩散的配对消融
 
-在仓库根目录使用 Python 3.11 虚拟环境。以下命令安装 CPU 版 PyTorch，运行示例并执行测试。无需下载研究数据或预训练权重。
+**PEMS04**
+
+PEMS04 前 864 个五分钟观测时刻。在最大弱连通分量按节点编号固定起点，广度优先取 24 个传感器，保留 27 条道路边。下表是当前实现的独立实验结果，训练 12 轮，使用 7、19、42 三个种子。数值为跨种子均值和总体标准差。
+
+| 指标 | 均值 | 标准差 |
+| --- | ---: | ---: |
+| 方向扩散 MAE | 39.5769 | 1.5442 |
+| 自环对照 MAE | 39.4524 | 1.6014 |
+| 最近观测 MAE | 46.5930 | 0.0000 |
+| 方向扩散 RMSE | 56.7190 | 1.0228 |
+| 方向扩散峰值偏差，步 | 3.6723 | 0.1216 |
+| 自环对照峰值偏差，步 | 3.6517 | 0.0809 |
+| 最近观测峰值偏差，步 | 3.0434 | 0.0000 |
+
+在此短序列上，两个学习模型的 MAE 均低于最近观测基线。方向图与自环对照结果接近，方向图的 MAE 略高。最近观测会给出常量序列，按约定预测峰值在首步。窗口峰值指标有别于按自然日统计的峰值时间差。
+
+[查看逐种子记录](benchmarks/case.json) · [数据要求与评估口径](REPRODUCE.md)
+
+## 从安装到复验
+
+在仓库根目录使用干净的 Python 3.11 虚拟环境。以下命令使用六个传感器的合成流量，无需下载研究数据。四轮短训练用于检查数值可复现性。上表的实际数据实验另见[完整命令](REPRODUCE.md)。
 
 ```bash
 python -m pip install torch==2.2.1 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -e ".[dev]"
-python -m st_dacp_net --epochs 3
+python -m pip install -c constraints-cpu.txt -e ".[dev]"
 python -m pytest -q
+python -m st_dacp_net.research --epochs 4 --seeds 7 19 42 --out outputs/reference
+python -m st_dacp_net.research --out outputs/reference --verify
 ```
 
-## 模型与示例
+训练保存每个种子的模型与 `report.json`。最后一条命令在新进程中加载检查点，重新计算评估结果，发生偏差时以非零状态退出。要与已提交的[数值基准](benchmarks/reference.json)核对，可在最后一条命令末尾加 `--reference benchmarks/reference.json`。
 
-[方向扩散与自适应门控](src/st_dacp_net/model.py) 使用接收节点作为邻接矩阵的行。道路 `u → v` 的权重写入 `A[v,u]`。模型从正向和反向图提取信号，融合后经因果时序卷积和 LSTM 解码，逐步输出未来观测。
+## 研究范围
 
-[内置样例](src/st_dacp_net/cli.py) 模拟 3 个沿路排列的传感器与一次局部突变。每个窗口输入 8 步，预测 3 步。训练和测试的目标时段互不重叠。`mae` 是合成信号上的平均绝对误差，`horizon_mae` 按预测步长列出误差。
-
-## 运行完整数据流程
-
-数据需自行准备。将文件放在对应目录，PEMS04 的第一路观测为目标值。只使用来源可信的本地数据，含 Python pickle 的邻接文件会反序列化对象。
-
-| 数据目录 | 所需文件 | 训练配置 |
-| --- | --- | --- |
-| `data/raw/PEMS04/` | `PEMS04.npz` 和含 `from,to,cost` 的 `PEMS04.csv`，若 NPZ 已包含邻接则 CSV 可省 | [pems04.json](configs/pems04.json) |
-| `data/raw/METR-LA/` | `METR-LA.h5`、`adj_METR-LA.pkl` | [metr_la.json](configs/metr_la.json) |
-| `data/raw/PEMS-BAY/` | `pems-bay.h5`、`adj_mx_bay.pkl` | [pems_bay.json](configs/pems_bay.json) |
-
-在项目根目录运行以下命令。第一条命令构造过去 12 步到未来 12 步的预测窗口。
-
-```bash
-st-dacp-prepare --datasets PEMS04 --seq_len 12 --pred_len 12
-st-dacp-train --config configs/pems04.json --device cpu
-st-dacp-evaluate --dataset PEMS04 --checkpoint outputs/models/PEMS04/seed_42/best.ckpt
-```
-
-[预处理](src/st_dacp_net/data/data_loader.py) 按时间划分数据，只用训练区间计算归一化参数。[训练](src/st_dacp_net/train.py) 记录配置、环境和每轮指标，按验证集表现保存检查点。相同输出路径已存在检查点时默认停止，可以通过 `--out_root` 切换目录。[评估](src/st_dacp_net/evaluate.py) 会校验元数据和归一化参数一致性，并在原始单位下报告误差。
-
-## 验证范围
-
-[测试](tests) 覆盖方向图反转、缓存更新、时序因果性、门控正则梯度、数据切分、短训练和检查点重载。完整数据集与训练权重需另行准备。
+此处记录本仓库的评估协议和本次 CPU 实验。原始研究数据、历史权重与整套论文对照实验未随仓库分发。

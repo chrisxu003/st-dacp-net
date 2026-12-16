@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from st_dacp_net.data.data_loader import TrafficDataLoader
-from st_dacp_net.data.prepare_dataset import prep_one, parse_datasets
+from st_dacp_net.data.prepare_dataset import parse_datasets, prep_one
 from st_dacp_net.train import load_traffic_data
 
 

@@ -1,0 +1,108 @@
+{
+  "config": {
+    "batch": 32,
+    "ema": 0.95,
+    "epochs": 4,
+    "history": 12,
+    "horizon": 12,
+    "seeds": [
+      7,
+      19,
+      42
+    ],
+    "sensors": 0,
+    "steps": 0,
+    "width": 16
+  },
+  "input_sha256": "builtin-v1",
+  "project": "st_dacp_net",
+  "runs": [
+    {
+      "metrics": {
+        "directed_mae": 11.554512977600098,
+        "directed_peak_offset_steps": 2.6666667461395264,
+        "directed_rmse": 14.911574363708496,
+        "persistence_mae": 14.368509292602539,
+        "persistence_peak_offset_steps": 4.101851940155029,
+        "persistence_rmse": 18.208066940307617,
+        "self_mae": 11.573369979858398,
+        "self_peak_offset_steps": 2.7592592239379883,
+        "self_rmse": 14.93120288848877
+      },
+      "seed": 7
+    },
+    {
+      "metrics": {
+        "directed_mae": 11.934942245483398,
+        "directed_peak_offset_steps": 2.629629611968994,
+        "directed_rmse": 15.542198181152344,
+        "persistence_mae": 14.368509292602539,
+        "persistence_peak_offset_steps": 4.101851940155029,
+        "persistence_rmse": 18.208066940307617,
+        "self_mae": 11.947260856628418,
+        "self_peak_offset_steps": 2.657407522201538,
+        "self_rmse": 15.546707153320312
+      },
+      "seed": 19
+    },
+    {
+      "metrics": {
+        "directed_mae": 11.77734375,
+        "directed_peak_offset_steps": 3.0092592239379883,
+        "directed_rmse": 15.213983535766602,
+        "persistence_mae": 14.368509292602539,
+        "persistence_peak_offset_steps": 4.101851940155029,
+        "persistence_rmse": 18.208066940307617,
+        "self_mae": 11.782736778259277,
+        "self_peak_offset_steps": 3.0462963581085205,
+        "self_rmse": 15.216784477233887
+      },
+      "seed": 42
+    }
+  ],
+  "runtime": {
+    "device": "CPU",
+    "python": "3.11",
+    "system": "Windows",
+    "torch": "2.2.1"
+  },
+  "schema": 1,
+  "summary": {
+    "directed_mae": {
+      "mean": 11.755599657694498,
+      "sd": 0.1560688120204219
+    },
+    "directed_peak_offset_steps": {
+      "mean": 2.7685185273488364,
+      "sd": 0.17089957981724066
+    },
+    "directed_rmse": {
+      "mean": 15.222585360209147,
+      "sd": 0.2575229353147251
+    },
+    "persistence_mae": {
+      "mean": 14.368509292602539,
+      "sd": 0.0
+    },
+    "persistence_peak_offset_steps": {
+      "mean": 4.101851940155029,
+      "sd": 0.0
+    },
+    "persistence_rmse": {
+      "mean": 18.208066940307617,
+      "sd": 0.0
+    },
+    "self_mae": {
+      "mean": 11.767789204915365,
+      "sd": 0.15300581556402187
+    },
+    "self_peak_offset_steps": {
+      "mean": 2.8209877014160156,
+      "sd": 0.16465405222686033
+    },
+    "self_rmse": {
+      "mean": 15.23156483968099,
+      "sd": 0.2514958175159252
+    }
+  }
+}

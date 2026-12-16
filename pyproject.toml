@@ -4,11 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "st-dacp-net"
-version = "0.1.0"
+version = "0.2.0"
 description = "Forecast traffic with directional graph diffusion, adaptive gating and a temporal decoder."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+  "threadpoolctl>=3,<4",
   "numpy>=1.24,<2",
   "torch>=2.2,<3",
   "pandas>=2,<3",
