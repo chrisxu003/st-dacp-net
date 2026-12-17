@@ -1,6 +1,6 @@
 # ST-DACP-Net · 方向扩散与自适应门控交通预测
 
-*Directional graph diffusion for multi-step traffic forecasting*　[![CPU checks](https://github.com/chrisxu003/st-dacp-net/actions/workflows/test.yml/badge.svg)](https://github.com/chrisxu003/st-dacp-net/actions/workflows/test.yml)
+*Directional graph diffusion for multi-step traffic forecasting*　[![CPU checks](https://github.com/ZhenguoXU/st-dacp-net/actions/workflows/test.yml/badge.svg)](https://github.com/ZhenguoXU/st-dacp-net/actions/workflows/test.yml)
 
 **过去 60 分钟 → 未来 60 分钟**　·　每 5 分钟一步　·　每个传感器输出 12 个预测值
 
